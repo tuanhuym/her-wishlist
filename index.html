@@ -348,7 +348,7 @@ footer{
   <div class="kicker">A little collection of things she loves</div>
   <h1>Our Little Wishlist ♡</h1>
   <p class="subtitle">
-    Điều em cực kỳ thích và những niềm vui nho nhỏ thường ngày.
+    The things she absolutely loves and the little joys in her everyday life.
   </p>
 </header>
 
@@ -356,7 +356,7 @@ footer{
 
 <section class="login-panel" id="loginPanel">
   <h2>Welcome to our wishlist ♡</h2>
-  <p>Đăng nhập để xem và cập nhật những điều mong muốn.</p>
+  <p>Log in to view and update the wishlist.</p>
 
   <form id="loginForm">
     <input id="email"
@@ -367,12 +367,12 @@ footer{
 
     <input id="password"
       type="password"
-      placeholder="Mật khẩu"
+      placeholder="Password"
       autocomplete="current-password"
       required>
 
     <button class="primary" type="submit" id="loginBtn">
-      Đăng nhập ♡
+      Log In ♡
     </button>
   </form>
 
@@ -386,46 +386,41 @@ footer{
   <div class="topbar">
     <span class="user-email" id="userEmail"></span>
     <button class="secondary" id="logoutBtn">
-      Đăng xuất
+      Log Out
     </button>
   </div>
 
   <div class="status" id="syncStatus">
-    Đang kết nối dữ liệu...
+    Connecting to data...
   </div>
-
-  <!-- RANDOM -->
 
   <div class="random-area">
     <button class="random-btn" id="randomBtn">
-      ✦ RANDOM HÔM NAY
+      ✦ TODAY'S RANDOM PICK
     </button>
   </div>
 
   <section class="result" id="result">
-    <h2>Hôm nay mình chọn gì đây? ♡</h2>
+    <h2>What shall we pick today? ♡</h2>
     <div class="result-grid" id="resultGrid"></div>
   </section>
 
-  <!-- FORM -->
-
   <section class="panel" id="formPanel">
-    <h2 id="formTitle">Thêm một điều em muốn ✧</h2>
+    <h2 id="formTitle">Add Something to the Wishlist ✧</h2>
 
     <form id="wishForm">
-
       <div class="grid">
 
         <div class="field wide">
-          <label>TÊN MÓN / ĐIỀU EM MUỐN *</label>
+          <label>ITEM / WISH NAME *</label>
           <input id="wishName"
             required
             maxlength="120"
-            placeholder="Ví dụ: Trà sữa, gà rán...">
+            placeholder="e.g. Milk tea, fried chicken...">
         </div>
 
         <div class="field wide">
-          <label>EM THÍCH Ở MỨC ĐỘ NÀO?</label>
+          <label>HOW MUCH DO YOU LOVE IT?</label>
 
           <div class="heart-choice">
 
@@ -436,7 +431,7 @@ footer{
                 value="red"
                 checked>
               <label for="heartRed">
-                ❤️ Trái Tim Đỏ
+                ❤️ Red Heart
               </label>
             </div>
 
@@ -446,7 +441,7 @@ footer{
                 id="heartBlue"
                 value="blue">
               <label for="heartBlue">
-                💙 Trái Tim Xanh
+                💙 Blue Heart
               </label>
             </div>
 
@@ -454,57 +449,55 @@ footer{
         </div>
 
         <div class="field wide">
-          <label>LINK SẢN PHẨM</label>
+          <label>PRODUCT LINK</label>
           <input id="wishLink"
             type="url"
             placeholder="https://...">
         </div>
 
         <div class="field wide">
-          <label>GHI CHÚ (MÀU SẮC / SIZE / SỞ THÍCH...)</label>
+          <label>NOTES (COLOR / SIZE / PREFERENCES...)</label>
           <textarea id="wishNote"
             maxlength="600"
-            placeholder="Ví dụ: màu kem, size M, ít đá..."></textarea>
+            placeholder="e.g. Cream color, size M, less ice..."></textarea>
         </div>
 
       </div>
 
       <div class="actions">
         <button class="primary" type="submit" id="saveBtn">
-          ♡ Lưu wishlist
+          ♡ Save to Wishlist
         </button>
 
         <button class="secondary"
           type="button"
           id="cancelBtn"
           hidden>
-          Hủy chỉnh sửa
+          Cancel Editing
         </button>
       </div>
 
     </form>
   </section>
 
-  <!-- TWO LISTS -->
-
   <h2 class="section-title">
-    Những điều em mong muốn
+    Things on the Wishlist
   </h2>
 
   <section class="lists">
 
     <div class="list-panel red">
       <div class="list-head">
-        <h3>❤️ Trái Tim Đỏ</h3>
-        <span class="count" id="redCount">0 điều</span>
+        <h3>❤️ Red Heart</h3>
+        <span class="count" id="redCount">0 items</span>
       </div>
       <div id="redList"></div>
     </div>
 
     <div class="list-panel blue">
       <div class="list-head">
-        <h3>💙 Trái Tim Xanh</h3>
-        <span class="count" id="blueCount">0 điều</span>
+        <h3>💙 Blue Heart</h3>
+        <span class="count" id="blueCount">0 items</span>
       </div>
       <div id="blueList"></div>
     </div>
@@ -516,7 +509,6 @@ footer{
 <footer>
   A tiny reminder of the things that make her happy. ♡
 </footer>
-
 </div>
 
 <script type="module">
@@ -629,7 +621,7 @@ $("loginForm").addEventListener("submit", async e => {
   const password = $("password").value;
 
   $("loginBtn").disabled = true;
-  $("loginError").textContent = "Đang đăng nhập...";
+  $("loginError").textContent = "Signing in...";
 
   try {
 
@@ -647,19 +639,19 @@ $("loginForm").addEventListener("submit", async e => {
 
     const messages = {
       "auth/invalid-credential":
-        "Email hoặc mật khẩu không chính xác.",
+        "Incorrect email or password.",
 
       "auth/user-not-found":
-        "Không tìm thấy tài khoản.",
+        "Account not found.",
 
       "auth/wrong-password":
-        "Mật khẩu không chính xác.",
+        "Incorrect password.",
 
       "auth/too-many-requests":
-        "Bạn thử đăng nhập quá nhiều lần. Hãy thử lại sau.",
+        "Too many sign-in attempts. Please try again later.",
 
       "auth/invalid-email":
-        "Email không hợp lệ."
+        "Invalid email address."
     };
 
     $("loginError").textContent =
@@ -695,10 +687,10 @@ onAuthStateChanged(auth, user => {
     $("app").classList.remove("hidden");
 
     $("userEmail").textContent =
-      "Đang đăng nhập: " + user.email;
+      "Signed in as: " + user.email;
 
     $("syncStatus").textContent =
-      "Đang tải wishlist...";
+      "Loading wishlist...";
 
     listenWishlist();
 
@@ -721,14 +713,14 @@ onAuthStateChanged(auth, user => {
 
 $("logoutBtn").addEventListener("click", async () => {
 
-  if (confirm("Bạn muốn đăng xuất?")) {
+  if (confirm("Do you want to sign out?")) {
 
     try {
       await signOut(auth);
       resetForm();
       $("result").classList.remove("show");
     } catch (error) {
-      alert("Không thể đăng xuất: " + error.message);
+      alert("Unable to sign out: " + error.message);
     }
 
   }
@@ -758,7 +750,7 @@ function listenWishlist() {
       );
 
       $("syncStatus").textContent =
-        "✓ Wishlist đã được đồng bộ";
+        "✓ Wishlist synced";
 
       renderWishlist();
 
@@ -769,7 +761,7 @@ function listenWishlist() {
       console.error(error);
 
       $("syncStatus").textContent =
-        "Lỗi đồng bộ: " + error.message;
+        "Sync error: " + error.message;
 
     }
 
@@ -799,12 +791,12 @@ $("wishForm").addEventListener("submit", async e => {
   ).value;
 
   if (!name) {
-    alert("Vui lòng nhập tên món hoặc điều em muốn!");
+    alert("Please enter an item name or wish!");
     return;
   }
 
   if (link && !safeURL(link)) {
-    alert("Đường link không hợp lệ!");
+    alert("Invalid link!");
     return;
   }
 
@@ -843,7 +835,7 @@ $("wishForm").addEventListener("submit", async e => {
     console.error(error);
 
     alert(
-      "Không thể lưu wishlist. Kiểm tra quyền Firestore.\n" +
+      "Unable to save wishlist. Check Firestore permissions.\n" +
       error.message
     );
 
@@ -869,10 +861,10 @@ function resetForm() {
   $("heartRed").checked = true;
 
   $("formTitle").textContent =
-    "Thêm một điều em muốn ✧";
+    "Add a wish ✧";
 
   $("saveBtn").textContent =
-    "♡ Lưu wishlist";
+    "♡ Save wishlist";
 
   $("cancelBtn").hidden = true;
 
@@ -902,10 +894,10 @@ window.editWish = function(id) {
   )).checked = true;
 
   $("formTitle").textContent =
-    "Chỉnh sửa điều em muốn";
+    "Edit wish";
 
   $("saveBtn").textContent =
-    "Lưu thay đổi";
+    "Save changes";
 
   $("cancelBtn").hidden = false;
 
@@ -924,7 +916,7 @@ window.deleteWish = async function(id) {
 
   if (!currentUser) return;
 
-  if (!confirm("Bạn muốn xóa điều này khỏi wishlist?")) {
+  if (!confirm("Do you want to remove this item from your wishlist?")) {
     return;
   }
 
@@ -936,7 +928,7 @@ window.deleteWish = async function(id) {
 
   } catch (error) {
 
-    alert("Không thể xóa: " + error.message);
+    alert("Unable to delete: " + error.message);
 
   }
 
@@ -965,7 +957,7 @@ function createCard(item) {
              <a href="${escapeHTML(link)}"
                 target="_blank"
                 rel="noopener noreferrer">
-                Xem link sản phẩm ↗
+                View product link ↗
              </a>
            </p>`
         : ""}
@@ -974,12 +966,12 @@ function createCard(item) {
 
         <button class="mini"
           onclick="editWish('${item.id}')">
-          Sửa
+          Edit
         </button>
 
         <button class="mini delete"
           onclick="deleteWish('${item.id}')">
-          Xóa
+          Delete
         </button>
 
       </div>
@@ -1005,21 +997,21 @@ function renderWishlist() {
   );
 
   $("redCount").textContent =
-    red.length + " điều";
+    red.length + (red.length === 1 ? " item" : " items");
 
   $("blueCount").textContent =
-    blue.length + " điều";
+    blue.length + (blue.length === 1 ? " item" : " items");
 
   $("redList").innerHTML = red.length
     ? red.map(createCard).join("")
     : `<div class="empty">
-         Chưa có điều cực kỳ thích nào ♡
+         No big favorites yet ♡
        </div>`;
 
   $("blueList").innerHTML = blue.length
     ? blue.map(createCard).join("")
     : `<div class="empty">
-         Chưa có niềm vui nho nhỏ nào ♡
+         No little joys yet ♡
        </div>`;
 
 }
@@ -1044,16 +1036,16 @@ function randomWishlist() {
     $("resultGrid").innerHTML = `
       <div class="empty" style="grid-column:1/-1">
 
-        Cần ít nhất một điều ở mỗi trái tim
-        để random thành một cặp nhé! ♡
+        You need at least one item in each heart
+        to pick a random pair! ♡
 
         <br><br>
 
-        ❤️ Trái Tim Đỏ: ${red.length} điều
+        ❤️ Red Heart: ${red.length} ${red.length === 1 ? "item" : "items"}
 
         <br>
 
-        💙 Trái Tim Xanh: ${blue.length} điều
+        💙 Blue Heart: ${blue.length} ${blue.length === 1 ? "item" : "items"}
 
       </div>
     `;
@@ -1085,7 +1077,7 @@ function randomWishlist() {
             ? `<a href="${escapeHTML(link)}"
                  target="_blank"
                  rel="noopener noreferrer">
-                 Xem sản phẩm ↗
+                 View product link ↗
                </a>`
             : ""}
 
@@ -1098,12 +1090,12 @@ function randomWishlist() {
       createPick(
         redPick,
         "red",
-        "❤️ TRÁI TIM ĐỎ"
+        "❤️ RED HEART"
       ) +
       createPick(
         bluePick,
         "blue",
-        "💙 TRÁI TIM XANH"
+        "💙 BLUE HEART"
       );
 
   }
