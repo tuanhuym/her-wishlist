@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,15 +24,26 @@ body{
   background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
+  overflow-x:hidden;
 }
 button,input,textarea{font:inherit}
-button{cursor:pointer}
+button{
+  cursor:pointer;
+  transition:transform .18s ease, box-shadow .22s ease, opacity .2s ease, background-color .2s ease;
+}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.65;cursor:not-allowed}
+
 .container{
   max-width:1000px;
   margin:auto;
   padding:25px 18px 55px;
 }
-header{text-align:center;padding:20px 10px}
+header{
+  text-align:center;
+  padding:20px 10px;
+  animation:fadeDown .6s ease both;
+}
 .kicker{
   color:#b18a91;
   font-size:11px;
@@ -49,8 +59,35 @@ h1{
   line-height:1.7;
 }
 
-/* LOGIN */
+/* ANIMATIONS */
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes wishIn{
+  from{opacity:0;transform:translateY(10px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes resultPop{
+  0%{opacity:0;transform:translateY(14px) scale(.96)}
+  70%{transform:translateY(-2px) scale(1.01)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes slotTick{
+  0%{transform:translateY(4px);opacity:.65}
+  100%{transform:translateY(0);opacity:1}
+}
+@keyframes pulseSoft{
+  0%,100%{opacity:.6}
+  50%{opacity:1}
+}
+@keyframes shakeSoft{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  75%{transform:translateX(5px)}
+}
 
+/* LOGIN */
 .login-panel{
   max-width:420px;
   margin:20px auto;
@@ -59,6 +96,7 @@ h1{
   border:1px solid var(--line);
   border-radius:20px;
   box-shadow:0 12px 34px #573a3a0b;
+  animation:wishIn .45s ease both;
 }
 .login-panel h2{
   font:400 25px Georgia,serif;
@@ -77,17 +115,19 @@ h1{
   border:1px solid var(--line);
   border-radius:10px;
   outline:none;
+  transition:border-color .2s ease, box-shadow .2s ease;
 }
 .login-panel input:focus{
   border-color:var(--red);
+  box-shadow:0 0 0 3px #d76d7822;
 }
 .login-error{
   color:#c44b5b!important;
   min-height:18px;
 }
+.shake{animation:shakeSoft .32s ease}
 
 /* BUTTONS */
-
 .primary,.secondary{
   border:0;
   border-radius:50px;
@@ -98,11 +138,17 @@ h1{
   background:var(--red);
   color:white;
 }
+.primary:hover:not(:disabled){
+  box-shadow:0 6px 16px #d76d7840;
+  transform:translateY(-1px);
+}
 .secondary{
   background:#f7eeee;
   color:#806c70;
 }
+.secondary:hover:not(:disabled){background:#efe3e3}
 .login-panel .primary{width:100%;margin-top:12px}
+
 .topbar{
   display:flex;
   justify-content:space-between;
@@ -122,12 +168,13 @@ h1{
 }
 
 /* RANDOM */
-
 .random-area{
   text-align:center;
   margin:20px 0 28px;
 }
 .random-btn{
+  position:relative;
+  overflow:hidden;
   border:0;
   border-radius:50px;
   padding:16px 30px;
@@ -137,7 +184,23 @@ h1{
   font-size:15px;
   box-shadow:0 8px 20px #b8758030;
 }
-.random-btn:hover{transform:translateY(-2px)}
+.random-btn::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-75%;
+  width:50%;
+  height:100%;
+  background:linear-gradient(90deg,transparent,#ffffff55,transparent);
+  transform:skewX(-20deg);
+  transition:left .6s ease;
+}
+.random-btn:hover:not(:disabled){
+  transform:translateY(-2px);
+  box-shadow:0 12px 26px #b8758048;
+}
+.random-btn:hover:not(:disabled)::after{left:130%}
+
 .result{
   display:none;
   background:white;
@@ -146,7 +209,10 @@ h1{
   padding:22px;
   margin-bottom:25px;
 }
-.result.show{display:block}
+.result.show{
+  display:block;
+  animation:resultPop .42s cubic-bezier(.2,.8,.2,1) both;
+}
 .result h2{
   text-align:center;
   font:400 25px Georgia,serif;
@@ -160,7 +226,9 @@ h1{
   padding:18px;
   border-radius:15px;
   overflow-wrap:anywhere;
+  transition:transform .25s ease;
 }
+.pick.rolling h3{animation:slotTick .12s linear infinite}
 .pick.red{background:var(--red-bg)}
 .pick.blue{background:var(--blue-bg)}
 .pick h3{margin:10px 0}
@@ -171,9 +239,9 @@ h1{
   font-size:12px;
   text-decoration:none;
 }
+.pick a:hover,.wish a:hover{text-decoration:underline}
 
 /* FORM */
-
 .panel{
   background:white;
   border:1px solid var(--line);
@@ -206,9 +274,11 @@ label{
   border:1px solid var(--line);
   border-radius:11px;
   outline:none;
+  transition:border-color .2s ease, box-shadow .2s ease;
 }
 .field input:focus,.field textarea:focus{
   border-color:var(--red);
+  box-shadow:0 0 0 3px #d76d7822;
 }
 textarea{
   min-height:80px;
@@ -233,16 +303,19 @@ textarea{
   border-radius:11px;
   cursor:pointer;
   font-size:13px;
+  transition:all .2s ease;
 }
 .heart-option.red input:checked+label{
   background:var(--red-bg);
   border-color:var(--red);
   color:#b54f5b;
+  transform:translateY(-1px);
 }
 .heart-option.blue input:checked+label{
   background:var(--blue-bg);
   border-color:var(--blue);
   color:#477ba9;
+  transform:translateY(-1px);
 }
 .actions{
   display:flex;
@@ -251,7 +324,6 @@ textarea{
 }
 
 /* LISTS */
-
 .section-title{
   text-align:center;
   font:400 30px Georgia,serif;
@@ -286,6 +358,12 @@ textarea{
   border-radius:13px;
   padding:14px;
   margin-top:10px;
+  animation:wishIn .32s ease both;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.wish:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px #573a3a0d;
 }
 .wish h4{
   margin:0;
@@ -312,6 +390,7 @@ textarea{
   padding:7px 12px;
   font-size:11px;
 }
+.mini:hover{background:#efe1e1}
 .delete{color:#b65c67}
 .empty{
   text-align:center;
@@ -325,6 +404,7 @@ textarea{
   font-size:12px;
   margin:12px 0;
 }
+.status.syncing{animation:pulseSoft 1.2s ease-in-out infinite}
 footer{
   text-align:center;
   margin-top:35px;
@@ -333,6 +413,20 @@ footer{
 }
 .hidden{display:none!important}
 
+/* EFFECT CANVAS */
+#fxCanvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:999;
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+  }
+}
 @media(max-width:680px){
   .grid,.lists,.result-grid{grid-template-columns:1fr}
   .container{padding:18px 12px 40px}
@@ -342,6 +436,8 @@ footer{
 </head>
 
 <body>
+<canvas id="fxCanvas"></canvas>
+
 <div class="container">
 
 <header>
@@ -352,52 +448,30 @@ footer{
   </p>
 </header>
 
-<!-- LOGIN -->
-
 <section class="login-panel" id="loginPanel">
   <h2>Welcome to our wishlist ♡</h2>
   <p>Log in to view and update the wishlist.</p>
 
   <form id="loginForm">
-    <input id="email"
-      type="email"
-      placeholder="Email"
-      autocomplete="username"
-      required>
-
-    <input id="password"
-      type="password"
-      placeholder="Password"
-      autocomplete="current-password"
-      required>
-
-    <button class="primary" type="submit" id="loginBtn">
-      Log In ♡
-    </button>
+    <input id="email" type="email" placeholder="Email" autocomplete="username" required>
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="primary" type="submit" id="loginBtn">Log In ♡</button>
   </form>
 
   <p class="login-error" id="loginError"></p>
 </section>
 
-<!-- MAIN APP -->
-
 <div id="app" class="hidden">
 
   <div class="topbar">
     <span class="user-email" id="userEmail"></span>
-    <button class="secondary" id="logoutBtn">
-      Log Out
-    </button>
+    <button class="secondary" id="logoutBtn">Log Out</button>
   </div>
 
-  <div class="status" id="syncStatus">
-    Connecting to data...
-  </div>
+  <div class="status syncing" id="syncStatus">Connecting to data...</div>
 
   <div class="random-area">
-    <button class="random-btn" id="randomBtn">
-      ✦ TODAY'S RANDOM PICK
-    </button>
+    <button class="random-btn" id="randomBtn">✦ TODAY'S RANDOM PICK</button>
   </div>
 
   <section class="result" id="result">
@@ -410,82 +484,46 @@ footer{
 
     <form id="wishForm">
       <div class="grid">
-
         <div class="field wide">
           <label>ITEM / WISH NAME *</label>
-          <input id="wishName"
-            required
-            maxlength="120"
-            placeholder="e.g. Milk tea, fried chicken...">
+          <input id="wishName" required maxlength="120" placeholder="e.g. Milk tea, fried chicken...">
         </div>
 
         <div class="field wide">
           <label>HOW MUCH DO YOU LOVE IT?</label>
-
           <div class="heart-choice">
-
             <div class="heart-option red">
-              <input type="radio"
-                name="heart"
-                id="heartRed"
-                value="red"
-                checked>
-              <label for="heartRed">
-                ❤️ Red Heart
-              </label>
+              <input type="radio" name="heart" id="heartRed" value="red" checked>
+              <label for="heartRed">❤️ Red Heart</label>
             </div>
-
             <div class="heart-option blue">
-              <input type="radio"
-                name="heart"
-                id="heartBlue"
-                value="blue">
-              <label for="heartBlue">
-                💙 Blue Heart
-              </label>
+              <input type="radio" name="heart" id="heartBlue" value="blue">
+              <label for="heartBlue">💙 Blue Heart</label>
             </div>
-
           </div>
         </div>
 
         <div class="field wide">
           <label>PRODUCT LINK</label>
-          <input id="wishLink"
-            type="url"
-            placeholder="https://...">
+          <input id="wishLink" type="url" placeholder="https://...">
         </div>
 
         <div class="field wide">
           <label>NOTES (COLOR / SIZE / PREFERENCES...)</label>
-          <textarea id="wishNote"
-            maxlength="600"
-            placeholder="e.g. Cream color, size M, less ice..."></textarea>
+          <textarea id="wishNote" maxlength="600" placeholder="e.g. Cream color, size M, less ice..."></textarea>
         </div>
-
       </div>
 
       <div class="actions">
-        <button class="primary" type="submit" id="saveBtn">
-          ♡ Save to Wishlist
-        </button>
-
-        <button class="secondary"
-          type="button"
-          id="cancelBtn"
-          hidden>
-          Cancel Editing
-        </button>
+        <button class="primary" type="submit" id="saveBtn">♡ Save to Wishlist</button>
+        <button class="secondary" type="button" id="cancelBtn" hidden>Cancel Editing</button>
       </div>
-
     </form>
   </section>
 
-  <h2 class="section-title">
-    Things on the Wishlist
-  </h2>
+  <h2 class="section-title">Things on the Wishlist</h2>
 
   <section class="lists">
-
     <div class="list-panel red">
       <div class="list-head">
         <h3>❤️ Red Heart</h3>
@@ -501,51 +539,26 @@ footer{
       </div>
       <div id="blueList"></div>
     </div>
-
   </section>
 
 </div>
 
-<footer>
-  A tiny reminder of the things that make her happy. ♡
-</footer>
+<footer>A tiny reminder of the things that make her happy. ♡</footer>
 </div>
 
 <script type="module">
-
-// =====================================
-// 1. FIREBASE IMPORTS
-// =====================================
-
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-
 import {
-  getAuth,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged,
-  setPersistence,
-  browserLocalPersistence
+  getAuth, signInWithEmailAndPassword, signOut,
+  onAuthStateChanged, setPersistence, browserLocalPersistence
 }
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-
 import {
-  getFirestore,
-  collection,
-  addDoc,
-  updateDoc,
-  deleteDoc,
-  doc,
-  onSnapshot,
-  serverTimestamp
+  getFirestore, collection, addDoc, updateDoc,
+  deleteDoc, doc, onSnapshot, serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-
-// =====================================
-// 2. YOUR FIREBASE CONFIG
-// =====================================
 
 const firebaseConfig = {
   apiKey: "AIzaSyBBVEsTwI4jpUpDwczKL2Gcod1S-D0AJ9I",
@@ -556,67 +569,103 @@ const firebaseConfig = {
   appId: "1:452820651659:web:4934394b4c142bdb1bce8e"
 };
 
-
-// =====================================
-// 3. INITIALIZE FIREBASE
-// =====================================
-
 const firebaseApp = initializeApp(firebaseConfig);
-
 const auth = getAuth(firebaseApp);
 const db = getFirestore(firebaseApp);
-
 const wishlistCollection = collection(db, "wishlist");
-
-
-// =====================================
-// 4. GLOBAL STATE
-// =====================================
 
 let currentUser = null;
 let wishes = [];
 let editingId = null;
 let unsubscribeWishlist = null;
+let isRolling = false;
 
 const $ = id => document.getElementById(id);
 
-
-// =====================================
-// 5. HTML ESCAPE
-// =====================================
-
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[c]);
 }
 
 function safeURL(value) {
   try {
     const url = new URL(value);
-
-    return ["http:", "https:"].includes(url.protocol)
-      ? url.href
-      : "";
-
+    return ["http:", "https:"].includes(url.protocol) ? url.href : "";
   } catch {
     return "";
   }
 }
 
+/* FLOATING HEARTS & CONFETTI EFFECT */
+const fxCanvas = $("fxCanvas");
+const ctx = fxCanvas.getContext("2d");
+let particles = [];
+let rafId = null;
 
-// =====================================
-// 6. LOGIN
-// =====================================
+function resizeFx() {
+  fxCanvas.width = window.innerWidth;
+  fxCanvas.height = window.innerHeight;
+}
+resizeFx();
+window.addEventListener("resize", resizeFx);
 
+function launchHeartsBurst(originX, originY) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const glyphs = ["♡", "♥", "✦", "✧"];
+  const colors = ["#d76d78", "#6e9bc5", "#e8a5ad", "#9990c5"];
+
+  for (let i = 0; i < 28; i++) {
+    const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
+    const speed = 2.5 + Math.random() * 6.5;
+    particles.push({
+      x: originX + (Math.random() - 0.5) * 40,
+      y: originY + (Math.random() - 0.5) * 16,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 1.5,
+      size: 13 + Math.random() * 11,
+      alpha: 1,
+      rot: (Math.random() - 0.5) * 0.8,
+      vr: (Math.random() - 0.5) * 0.08,
+      glyph: glyphs[i % glyphs.length],
+      color: colors[i % colors.length]
+    });
+  }
+
+  if (!rafId) tickParticles();
+}
+
+function tickParticles() {
+  ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+  particles = particles.filter(p => p.alpha > 0.02);
+
+  for (const p of particles) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.14;
+    p.rot += p.vr;
+    p.alpha -= 0.016;
+
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, p.alpha);
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.fillStyle = p.color;
+    ctx.font = `bold ${p.size}px Georgia, serif`;
+    ctx.fillText(p.glyph, 0, 0);
+    ctx.restore();
+  }
+
+  if (particles.length) {
+    rafId = requestAnimationFrame(tickParticles);
+  } else {
+    rafId = null;
+  }
+}
+
+/* LOGIN */
 $("loginForm").addEventListener("submit", async e => {
-
   e.preventDefault();
-
   const email = $("email").value.trim();
   const password = $("password").value;
 
@@ -624,97 +673,54 @@ $("loginForm").addEventListener("submit", async e => {
   $("loginError").textContent = "Signing in...";
 
   try {
-
-    await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
+    await signInWithEmailAndPassword(auth, email, password);
     $("loginError").textContent = "";
-
   } catch (error) {
-
     console.error(error);
-
     const messages = {
-      "auth/invalid-credential":
-        "Incorrect email or password.",
-
-      "auth/user-not-found":
-        "Account not found.",
-
-      "auth/wrong-password":
-        "Incorrect password.",
-
-      "auth/too-many-requests":
-        "Too many sign-in attempts. Please try again later.",
-
-      "auth/invalid-email":
-        "Invalid email address."
+      "auth/invalid-credential": "Incorrect email or password.",
+      "auth/user-not-found": "Account not found.",
+      "auth/wrong-password": "Incorrect password.",
+      "auth/too-many-requests": "Too many sign-in attempts. Please try again later.",
+      "auth/invalid-email": "Invalid email address."
     };
-
-    $("loginError").textContent =
-      messages[error.code] || error.message;
-
+    $("loginError").textContent = messages[error.code] || error.message;
+    $("loginPanel").classList.remove("shake");
+    void $("loginPanel").offsetWidth;
+    $("loginPanel").classList.add("shake");
   } finally {
-
     $("loginBtn").disabled = false;
-
   }
-
 });
 
-
-// =====================================
-// 7. AUTH STATE
-// =====================================
-
+/* AUTH STATE */
 await setPersistence(auth, browserLocalPersistence);
 
 onAuthStateChanged(auth, user => {
-
   currentUser = user;
-
   if (unsubscribeWishlist) {
     unsubscribeWishlist();
     unsubscribeWishlist = null;
   }
 
   if (user) {
-
     $("loginPanel").classList.add("hidden");
     $("app").classList.remove("hidden");
-
-    $("userEmail").textContent =
-      "Signed in as: " + user.email;
-
-    $("syncStatus").textContent =
-      "Loading wishlist...";
-
+    $("userEmail").textContent = "Signed in as: " + user.email;
+    $("syncStatus").textContent = "Loading wishlist...";
+    $("syncStatus").classList.add("syncing");
     listenWishlist();
-
   } else {
-
     $("loginPanel").classList.remove("hidden");
     $("app").classList.add("hidden");
-
     wishes = [];
     renderWishlist();
-
   }
-
 });
 
-
-// =====================================
-// 8. LOGOUT
-// =====================================
-
+/* LOGOUT */
 $("logoutBtn").addEventListener("click", async () => {
-
   if (confirm("Do you want to sign out?")) {
-
     try {
       await signOut(auth);
       resetForm();
@@ -722,398 +728,190 @@ $("logoutBtn").addEventListener("click", async () => {
     } catch (error) {
       alert("Unable to sign out: " + error.message);
     }
-
   }
-
 });
 
-
-// =====================================
-// 9. REALTIME FIRESTORE LISTENER
-// =====================================
-
+/* REALTIME LISTENER */
 function listenWishlist() {
-
-  unsubscribeWishlist = onSnapshot(
-    wishlistCollection,
-
-    snapshot => {
-
-      wishes = snapshot.docs.map(document => ({
-        id: document.id,
-        ...document.data()
-      }));
-
-      wishes.sort((a, b) =>
-        (b.createdAt?.toMillis?.() || 0) -
-        (a.createdAt?.toMillis?.() || 0)
-      );
-
-      $("syncStatus").textContent =
-        "✓ Wishlist synced";
-
-      renderWishlist();
-
-    },
-
-    error => {
-
-      console.error(error);
-
-      $("syncStatus").textContent =
-        "Sync error: " + error.message;
-
-    }
-
-  );
-
+  unsubscribeWishlist = onSnapshot(wishlistCollection, snapshot => {
+    wishes = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    wishes.sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+    $("syncStatus").textContent = "✓ Wishlist synced";
+    $("syncStatus").classList.remove("syncing");
+    renderWishlist();
+  }, error => {
+    console.error(error);
+    $("syncStatus").textContent = "Sync error: " + error.message;
+    $("syncStatus").classList.remove("syncing");
+  });
 }
 
-
-// =====================================
-// 10. SAVE WISHLIST
-// =====================================
-
+/* SAVE WISHLIST */
 $("wishForm").addEventListener("submit", async e => {
-
   e.preventDefault();
-
   if (!currentUser) return;
 
   const name = $("wishName").value.trim();
-
   const link = $("wishLink").value.trim();
-
   const note = $("wishNote").value.trim();
+  const heart = document.querySelector('input[name="heart"]:checked').value;
 
-  const heart = document.querySelector(
-    'input[name="heart"]:checked'
-  ).value;
+  if (!name) return alert("Please enter an item name or wish!");
+  if (link && !safeURL(link)) return alert("Invalid link!");
 
-  if (!name) {
-    alert("Please enter an item name or wish!");
-    return;
-  }
-
-  if (link && !safeURL(link)) {
-    alert("Invalid link!");
-    return;
-  }
-
-  const data = {
-    name,
-    heart,
-    link,
-    note,
-    updatedAt: serverTimestamp()
-  };
-
+  const data = { name, heart, link, note, updatedAt: serverTimestamp() };
   $("saveBtn").disabled = true;
 
   try {
-
     if (editingId) {
-
-      await updateDoc(
-        doc(db, "wishlist", editingId),
-        data
-      );
-
+      await updateDoc(doc(db, "wishlist", editingId), data);
     } else {
-
-      await addDoc(wishlistCollection, {
-        ...data,
-        createdAt: serverTimestamp()
-      });
-
+      await addDoc(wishlistCollection, { ...data, createdAt: serverTimestamp() });
     }
-
     resetForm();
-
   } catch (error) {
-
     console.error(error);
-
-    alert(
-      "Unable to save wishlist. Check Firestore permissions.\n" +
-      error.message
-    );
-
+    alert("Unable to save wishlist. Check Firestore permissions.\n" + error.message);
   } finally {
-
     $("saveBtn").disabled = false;
-
   }
-
 });
 
-
-// =====================================
-// 11. RESET FORM
-// =====================================
-
 function resetForm() {
-
   editingId = null;
-
   $("wishForm").reset();
-
   $("heartRed").checked = true;
-
-  $("formTitle").textContent =
-    "Add a wish ✧";
-
-  $("saveBtn").textContent =
-    "♡ Save wishlist";
-
+  $("formTitle").textContent = "Add Something to the Wishlist ✧";
+  $("saveBtn").textContent = "♡ Save to Wishlist";
   $("cancelBtn").hidden = true;
-
 }
-
 $("cancelBtn").addEventListener("click", resetForm);
 
-
-// =====================================
-// 12. EDIT WISHLIST
-// =====================================
-
 window.editWish = function(id) {
-
   const item = wishes.find(w => w.id === id);
-
   if (!item) return;
 
   editingId = id;
-
   $("wishName").value = item.name || "";
   $("wishLink").value = item.link || "";
   $("wishNote").value = item.note || "";
-
-  $("heart" + (
-    item.heart === "blue" ? "Blue" : "Red"
-  )).checked = true;
-
-  $("formTitle").textContent =
-    "Edit wish";
-
-  $("saveBtn").textContent =
-    "Save changes";
-
+  $("heart" + (item.heart === "blue" ? "Blue" : "Red")).checked = true;
+  $("formTitle").textContent = "Edit Wish";
+  $("saveBtn").textContent = "Save Changes";
   $("cancelBtn").hidden = false;
-
-  $("formPanel").scrollIntoView({
-    behavior: "smooth"
-  });
-
+  $("formPanel").scrollIntoView({ behavior: "smooth" });
 };
-
-
-// =====================================
-// 13. DELETE WISHLIST
-// =====================================
 
 window.deleteWish = async function(id) {
-
   if (!currentUser) return;
-
-  if (!confirm("Do you want to remove this item from your wishlist?")) {
-    return;
-  }
-
+  if (!confirm("Do you want to remove this item from your wishlist?")) return;
   try {
-
-    await deleteDoc(
-      doc(db, "wishlist", id)
-    );
-
+    await deleteDoc(doc(db, "wishlist", id));
   } catch (error) {
-
     alert("Unable to delete: " + error.message);
-
   }
-
 };
 
-
-// =====================================
-// 14. RENDER CARD
-// =====================================
-
 function createCard(item) {
-
   const link = safeURL(item.link);
-
   return `
     <article class="wish">
-
       <h4>${escapeHTML(item.name)}</h4>
-
-      ${item.note
-        ? `<p class="note">${escapeHTML(item.note)}</p>`
-        : ""}
-
-      ${link
-        ? `<p>
-             <a href="${escapeHTML(link)}"
-                target="_blank"
-                rel="noopener noreferrer">
-                View product link ↗
-             </a>
-           </p>`
-        : ""}
-
+      ${item.note ? `<p class="note">${escapeHTML(item.note)}</p>` : ""}
+      ${link ? `<p><a href="${escapeHTML(link)}" target="_blank" rel="noopener noreferrer">View product link ↗</a></p>` : ""}
       <div class="wish-buttons">
-
-        <button class="mini"
-          onclick="editWish('${item.id}')">
-          Edit
-        </button>
-
-        <button class="mini delete"
-          onclick="deleteWish('${item.id}')">
-          Delete
-        </button>
-
+        <button class="mini" onclick="editWish('${item.id}')">Edit</button>
+        <button class="mini delete" onclick="deleteWish('${item.id}')">Delete</button>
       </div>
-
     </article>
   `;
-
 }
 
-
-// =====================================
-// 15. RENDER BOTH LISTS
-// =====================================
-
 function renderWishlist() {
+  const red = wishes.filter(w => w.heart === "red");
+  const blue = wishes.filter(w => w.heart === "blue");
 
-  const red = wishes.filter(
-    w => w.heart === "red"
-  );
-
-  const blue = wishes.filter(
-    w => w.heart === "blue"
-  );
-
-  $("redCount").textContent =
-    red.length + (red.length === 1 ? " item" : " items");
-
-  $("blueCount").textContent =
-    blue.length + (blue.length === 1 ? " item" : " items");
+  $("redCount").textContent = red.length + (red.length === 1 ? " item" : " items");
+  $("blueCount").textContent = blue.length + (blue.length === 1 ? " item" : " items");
 
   $("redList").innerHTML = red.length
     ? red.map(createCard).join("")
-    : `<div class="empty">
-         No big favorites yet ♡
-       </div>`;
+    : `<div class="empty">No big favorites yet ♡</div>`;
 
   $("blueList").innerHTML = blue.length
     ? blue.map(createCard).join("")
-    : `<div class="empty">
-         No little joys yet ♡
-       </div>`;
-
+    : `<div class="empty">No little joys yet ♡</div>`;
 }
 
+function renderPickCard(item, color, title, rolling = false) {
+  const link = safeURL(item.link);
+  return `
+    <div class="pick ${color} ${rolling ? "rolling" : ""}">
+      <small>${title}</small>
+      <h3>${escapeHTML(item.name)}</h3>
+      ${!rolling && item.note ? `<p>${escapeHTML(item.note)}</p>` : ""}
+      ${!rolling && link ? `<a href="${escapeHTML(link)}" target="_blank" rel="noopener noreferrer">View product link ↗</a>` : ""}
+    </div>
+  `;
+}
 
-// =====================================
-// 16. RANDOM
-// =====================================
-
+/* RANDOM WITH SHUFFLE + HEART BURST */
 function randomWishlist() {
-
-  const red = wishes.filter(
-    w => w.heart === "red"
-  );
-
-  const blue = wishes.filter(
-    w => w.heart === "blue"
-  );
+  if (isRolling) return;
+  const red = wishes.filter(w => w.heart === "red");
+  const blue = wishes.filter(w => w.heart === "blue");
 
   if (!red.length || !blue.length) {
-
     $("resultGrid").innerHTML = `
       <div class="empty" style="grid-column:1/-1">
-
-        You need at least one item in each heart
-        to pick a random pair! ♡
-
-        <br><br>
-
-        ❤️ Red Heart: ${red.length} ${red.length === 1 ? "item" : "items"}
-
-        <br>
-
+        You need at least one item in each heart to pick a random pair! ♡<br><br>
+        ❤️ Red Heart: ${red.length} ${red.length === 1 ? "item" : "items"}<br>
         💙 Blue Heart: ${blue.length} ${blue.length === 1 ? "item" : "items"}
-
       </div>
     `;
-
-  } else {
-
-    const redPick =
-      red[Math.floor(Math.random() * red.length)];
-
-    const bluePick =
-      blue[Math.floor(Math.random() * blue.length)];
-
-    function createPick(item, color, title) {
-
-      const link = safeURL(item.link);
-
-      return `
-        <div class="pick ${color}">
-
-          <small>${title}</small>
-
-          <h3>${escapeHTML(item.name)}</h3>
-
-          ${item.note
-            ? `<p>${escapeHTML(item.note)}</p>`
-            : ""}
-
-          ${link
-            ? `<a href="${escapeHTML(link)}"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                 View product link ↗
-               </a>`
-            : ""}
-
-        </div>
-      `;
-
-    }
-
-    $("resultGrid").innerHTML =
-      createPick(
-        redPick,
-        "red",
-        "❤️ RED HEART"
-      ) +
-      createPick(
-        bluePick,
-        "blue",
-        "💙 BLUE HEART"
-      );
-
+    $("result").classList.remove("show");
+    void $("result").offsetWidth;
+    $("result").classList.add("show");
+    $("result").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
   }
 
+  isRolling = true;
+  $("randomBtn").disabled = true;
+  $("result").classList.remove("show");
+  void $("result").offsetWidth;
   $("result").classList.add("show");
+  $("result").scrollIntoView({ behavior: "smooth", block: "center" });
 
-  $("result").scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
+  const finalRed = red[Math.floor(Math.random() * red.length)];
+  const finalBlue = blue[Math.floor(Math.random() * blue.length)];
+  const start = performance.now();
+  const duration = 1050;
 
+  const timer = setInterval(() => {
+    const elapsed = performance.now() - start;
+    if (elapsed >= duration) {
+      clearInterval(timer);
+      $("resultGrid").innerHTML =
+        renderPickCard(finalRed, "red", "❤️ RED HEART", false) +
+        renderPickCard(finalBlue, "blue", "💙 BLUE HEART", false);
+
+      const rect = $("result").getBoundingClientRect();
+      launchHeartsBurst(rect.left + rect.width / 2, rect.top + 50);
+      isRolling = false;
+      $("randomBtn").disabled = false;
+      return;
+    }
+
+    const tempRed = red[Math.floor(Math.random() * red.length)];
+    const tempBlue = blue[Math.floor(Math.random() * blue.length)];
+    $("resultGrid").innerHTML =
+      renderPickCard(tempRed, "red", "❤️ RED HEART", true) +
+      renderPickCard(tempBlue, "blue", "💙 BLUE HEART", true);
+  }, 85);
 }
 
-$("randomBtn").addEventListener(
-  "click",
-  randomWishlist
-);
-
+$("randomBtn").addEventListener("click", randomWishlist);
 </script>
 </body>
 </html>
