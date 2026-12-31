@@ -15,8 +15,8 @@
   --line:#f0e5e5;
   --red:#d76d78;
   --red-bg:#fff0f1;
-  --blue:#6e9bc5;
-  --blue-bg:#eff6fc;
+  --blue:#0ABAB5;
+  --blue-bg:#0ABAB5;
 }
 *{box-sizing:border-box}
 body{
@@ -59,7 +59,6 @@ h1{
   line-height:1.7;
 }
 
-/* ANIMATIONS */
 @keyframes fadeDown{
   from{opacity:0;transform:translateY(-10px)}
   to{opacity:1;transform:translateY(0)}
@@ -169,7 +168,9 @@ h1{
 
 /* RANDOM */
 .random-area{
-  text-align:center;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
   margin:20px 0 28px;
 }
 .random-btn{
@@ -177,12 +178,19 @@ h1{
   overflow:hidden;
   border:0;
   border-radius:50px;
-  padding:16px 30px;
-  background:linear-gradient(100deg,var(--red),#9990c5);
+  padding:16px 22px;
   color:white;
   font-weight:bold;
-  font-size:15px;
-  box-shadow:0 8px 20px #b8758030;
+  font-size:14px;
+  width:100%;
+}
+.random-btn.special{
+  background:linear-gradient(100deg,var(--red),#e6969f);
+  box-shadow:0 8px 20px #d76d7835;
+}
+.random-btn.normal{
+  background:linear-gradient(100deg,var(--blue),#9abce0);
+  box-shadow:0 8px 20px #6e9bc535;
 }
 .random-btn::after{
   content:"";
@@ -197,7 +205,6 @@ h1{
 }
 .random-btn:hover:not(:disabled){
   transform:translateY(-2px);
-  box-shadow:0 12px 26px #b8758048;
 }
 .random-btn:hover:not(:disabled)::after{left:130%}
 
@@ -216,11 +223,17 @@ h1{
 .result h2{
   text-align:center;
   font:400 25px Georgia,serif;
+  margin-top:0;
 }
 .result-grid,.lists{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:15px;
+}
+.result-grid.single{
+  grid-template-columns:1fr;
+  max-width:520px;
+  margin:auto;
 }
 .pick{
   padding:18px;
@@ -405,6 +418,27 @@ textarea{
   margin:12px 0;
 }
 .status.syncing{animation:pulseSoft 1.2s ease-in-out infinite}
+
+.reveal-box{
+  margin-top:26px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:20px;
+}
+.reveal-box h3{
+  margin:0 0 12px;
+  font:400 22px Georgia,serif;
+}
+.reveal-item{
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px;
+  margin-top:10px;
+  background:#fffdfd;
+  animation:wishIn .32s ease both;
+}
+
 footer{
   text-align:center;
   margin-top:35px;
@@ -413,7 +447,6 @@ footer{
 }
 .hidden{display:none!important}
 
-/* EFFECT CANVAS */
 #fxCanvas{
   position:fixed;
   inset:0;
@@ -428,7 +461,7 @@ footer{
   }
 }
 @media(max-width:680px){
-  .grid,.lists,.result-grid{grid-template-columns:1fr}
+  .grid,.lists,.result-grid,.random-area{grid-template-columns:1fr}
   .container{padding:18px 12px 40px}
   .panel{padding:17px}
 }
@@ -441,16 +474,16 @@ footer{
 <div class="container">
 
 <header>
-  <div class="kicker">A little collection of things she loves</div>
+  <div class="kicker">Private wishes until revealed</div>
   <h1>Our Little Wishlist ♡</h1>
   <p class="subtitle">
-    The things she absolutely loves and the little joys in her everyday life.
+    Each person only sees their own wishes. Partner surprises appear here once revealed.
   </p>
 </header>
 
 <section class="login-panel" id="loginPanel">
   <h2>Welcome to our wishlist ♡</h2>
-  <p>Log in to view and update the wishlist.</p>
+  <p>Log in to view and update your private wishlist.</p>
 
   <form id="loginForm">
     <input id="email" type="email" placeholder="Email" autocomplete="username" required>
@@ -471,16 +504,17 @@ footer{
   <div class="status syncing" id="syncStatus">Connecting to data...</div>
 
   <div class="random-area">
-    <button class="random-btn" id="randomBtn">✦ TODAY'S RANDOM PICK</button>
+    <button class="random-btn special" id="randomSpecialBtn">✦ SPECIAL DAY'S RANDOM</button>
+    <button class="random-btn normal" id="randomNormalBtn">✦ NORMAL DAY'S RANDOM</button>
   </div>
 
   <section class="result" id="result">
-    <h2>What shall we pick today? ♡</h2>
-    <div class="result-grid" id="resultGrid"></div>
+    <h2 id="resultTitle">Random Pick ♡</h2>
+    <div class="result-grid single" id="resultGrid"></div>
   </section>
 
   <section class="panel" id="formPanel">
-    <h2 id="formTitle">Add Something to the Wishlist ✧</h2>
+    <h2 id="formTitle">Add Something to My Wishlist ✧</h2>
 
     <form id="wishForm">
       <div class="grid">
@@ -490,15 +524,15 @@ footer{
         </div>
 
         <div class="field wide">
-          <label>HOW MUCH DO YOU LOVE IT?</label>
+          <label>WHICH DAY IS THIS FOR?</label>
           <div class="heart-choice">
             <div class="heart-option red">
               <input type="radio" name="heart" id="heartRed" value="red" checked>
-              <label for="heartRed">❤️ Red Heart</label>
+              <label for="heartRed">✨ Special Day</label>
             </div>
             <div class="heart-option blue">
               <input type="radio" name="heart" id="heartBlue" value="blue">
-              <label for="heartBlue">💙 Blue Heart</label>
+              <label for="heartBlue">☁️ Normal Day</label>
             </div>
           </div>
         </div>
@@ -521,12 +555,12 @@ footer{
     </form>
   </section>
 
-  <h2 class="section-title">Things on the Wishlist</h2>
+  <h2 class="section-title">My Private Wishlist</h2>
 
   <section class="lists">
     <div class="list-panel red">
       <div class="list-head">
-        <h3>❤️ Red Heart</h3>
+        <h3>✨ Special Day</h3>
         <span class="count" id="redCount">0 items</span>
       </div>
       <div id="redList"></div>
@@ -534,16 +568,26 @@ footer{
 
     <div class="list-panel blue">
       <div class="list-head">
-        <h3>💙 Blue Heart</h3>
+        <h3>☁️ Normal Day</h3>
         <span class="count" id="blueCount">0 items</span>
       </div>
       <div id="blueList"></div>
     </div>
   </section>
 
+  <section class="reveal-box">
+    <h3>🎁 Revealed Surprises</h3>
+    <p class="subtitle" style="margin-top:0">
+      Populated by your server/Cloud Function when a partner pick is officially revealed.
+    </p>
+    <div id="revealedList">
+      <div class="empty">No revealed surprises yet ♡</div>
+    </div>
+  </section>
+
 </div>
 
-<footer>A tiny reminder of the things that make her happy. ♡</footer>
+<footer>A tiny reminder of the things that make you happy. ♡</footer>
 </div>
 
 <script type="module">
@@ -555,7 +599,7 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import {
-  getFirestore, collection, addDoc, updateDoc,
+  getFirestore, collection, query, where, addDoc, updateDoc,
   deleteDoc, doc, onSnapshot, serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
@@ -573,11 +617,13 @@ const firebaseApp = initializeApp(firebaseConfig);
 const auth = getAuth(firebaseApp);
 const db = getFirestore(firebaseApp);
 const wishlistCollection = collection(db, "wishlist");
+const revealedCollection = collection(db, "revealedPicks");
 
 let currentUser = null;
 let wishes = [];
 let editingId = null;
 let unsubscribeWishlist = null;
+let unsubscribeRevealed = null;
 let isRolling = false;
 
 const $ = id => document.getElementById(id);
@@ -597,7 +643,7 @@ function safeURL(value) {
   }
 }
 
-/* FLOATING HEARTS & CONFETTI EFFECT */
+/* FLOATING HEARTS & CONFETTI */
 const fxCanvas = $("fxCanvas");
 const ctx = fxCanvas.getContext("2d");
 let particles = [];
@@ -610,10 +656,12 @@ function resizeFx() {
 resizeFx();
 window.addEventListener("resize", resizeFx);
 
-function launchHeartsBurst(originX, originY) {
+function launchHeartsBurst(originX, originY, mode = "special") {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const glyphs = ["♡", "♥", "✦", "✧"];
-  const colors = ["#d76d78", "#6e9bc5", "#e8a5ad", "#9990c5"];
+  const colors = mode === "special"
+    ? ["#d76d78", "#e8a5ad", "#f3b7bd", "#c95b67"]
+    : ["#6e9bc5", "#9abce0", "#b8d2ec", "#5683ad"];
 
   for (let i = 0; i < 28; i++) {
     const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
@@ -631,7 +679,6 @@ function launchHeartsBurst(originX, originY) {
       color: colors[i % colors.length]
     });
   }
-
   if (!rafId) tickParticles();
 }
 
@@ -656,11 +703,7 @@ function tickParticles() {
     ctx.restore();
   }
 
-  if (particles.length) {
-    rafId = requestAnimationFrame(tickParticles);
-  } else {
-    rafId = null;
-  }
+  rafId = particles.length ? requestAnimationFrame(tickParticles) : null;
 }
 
 /* LOGIN */
@@ -698,18 +741,17 @@ await setPersistence(auth, browserLocalPersistence);
 
 onAuthStateChanged(auth, user => {
   currentUser = user;
-  if (unsubscribeWishlist) {
-    unsubscribeWishlist();
-    unsubscribeWishlist = null;
-  }
+  if (unsubscribeWishlist) { unsubscribeWishlist(); unsubscribeWishlist = null; }
+  if (unsubscribeRevealed) { unsubscribeRevealed(); unsubscribeRevealed = null; }
 
   if (user) {
     $("loginPanel").classList.add("hidden");
     $("app").classList.remove("hidden");
     $("userEmail").textContent = "Signed in as: " + user.email;
-    $("syncStatus").textContent = "Loading wishlist...";
+    $("syncStatus").textContent = "Loading private wishlist...";
     $("syncStatus").classList.add("syncing");
     listenWishlist();
+    listenRevealed();
   } else {
     $("loginPanel").classList.remove("hidden");
     $("app").classList.add("hidden");
@@ -731,18 +773,41 @@ $("logoutBtn").addEventListener("click", async () => {
   }
 });
 
-/* REALTIME LISTENER */
+/* PRIVATE WISHLIST LISTENER */
 function listenWishlist() {
-  unsubscribeWishlist = onSnapshot(wishlistCollection, snapshot => {
+  if (!currentUser) return;
+  const q = query(wishlistCollection, where("createdBy", "==", currentUser.uid));
+
+  unsubscribeWishlist = onSnapshot(q, snapshot => {
     wishes = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
     wishes.sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
-    $("syncStatus").textContent = "✓ Wishlist synced";
+    $("syncStatus").textContent = "✓ Private wishlist synced";
     $("syncStatus").classList.remove("syncing");
     renderWishlist();
   }, error => {
     console.error(error);
     $("syncStatus").textContent = "Sync error: " + error.message;
     $("syncStatus").classList.remove("syncing");
+  });
+}
+
+/* REVEALED PICKS LISTENER */
+function listenRevealed() {
+  unsubscribeRevealed = onSnapshot(revealedCollection, snapshot => {
+    const items = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    items.sort((a, b) => (b.revealedAt?.toMillis?.() || 0) - (a.revealedAt?.toMillis?.() || 0));
+
+    $("revealedList").innerHTML = items.length
+      ? items.map(r => `
+          <div class="reveal-item">
+            <strong>${escapeHTML(r.special?.name || r.red?.name || "Special Day")}</strong> &amp;
+            <strong>${escapeHTML(r.normal?.name || r.blue?.name || "Normal Day")}</strong>
+            ${r.note ? `<p class="note">${escapeHTML(r.note)}</p>` : ""}
+          </div>
+        `).join("")
+      : `<div class="empty">No revealed surprises yet ♡</div>`;
+  }, () => {
+    $("revealedList").innerHTML = `<div class="empty">Reveals unavailable yet</div>`;
   });
 }
 
@@ -766,7 +831,11 @@ $("wishForm").addEventListener("submit", async e => {
     if (editingId) {
       await updateDoc(doc(db, "wishlist", editingId), data);
     } else {
-      await addDoc(wishlistCollection, { ...data, createdAt: serverTimestamp() });
+      await addDoc(wishlistCollection, {
+        ...data,
+        createdBy: currentUser.uid,
+        createdAt: serverTimestamp()
+      });
     }
     resetForm();
   } catch (error) {
@@ -781,7 +850,7 @@ function resetForm() {
   editingId = null;
   $("wishForm").reset();
   $("heartRed").checked = true;
-  $("formTitle").textContent = "Add Something to the Wishlist ✧";
+  $("formTitle").textContent = "Add Something to My Wishlist ✧";
   $("saveBtn").textContent = "♡ Save to Wishlist";
   $("cancelBtn").hidden = true;
 }
@@ -828,19 +897,19 @@ function createCard(item) {
 }
 
 function renderWishlist() {
-  const red = wishes.filter(w => w.heart === "red");
-  const blue = wishes.filter(w => w.heart === "blue");
+  const special = wishes.filter(w => w.heart === "red");
+  const normal = wishes.filter(w => w.heart === "blue");
 
-  $("redCount").textContent = red.length + (red.length === 1 ? " item" : " items");
-  $("blueCount").textContent = blue.length + (blue.length === 1 ? " item" : " items");
+  $("redCount").textContent = special.length + (special.length === 1 ? " item" : " items");
+  $("blueCount").textContent = normal.length + (normal.length === 1 ? " item" : " items");
 
-  $("redList").innerHTML = red.length
-    ? red.map(createCard).join("")
-    : `<div class="empty">No big favorites yet ♡</div>`;
+  $("redList").innerHTML = special.length
+    ? special.map(createCard).join("")
+    : `<div class="empty">No Special Day wishes yet ♡</div>`;
 
-  $("blueList").innerHTML = blue.length
-    ? blue.map(createCard).join("")
-    : `<div class="empty">No little joys yet ♡</div>`;
+  $("blueList").innerHTML = normal.length
+    ? normal.map(createCard).join("")
+    : `<div class="empty">No Normal Day wishes yet ♡</div>`;
 }
 
 function renderPickCard(item, color, title, rolling = false) {
@@ -855,18 +924,27 @@ function renderPickCard(item, color, title, rolling = false) {
   `;
 }
 
-/* RANDOM WITH SHUFFLE + HEART BURST */
-function randomWishlist() {
-  if (isRolling) return;
-  const red = wishes.filter(w => w.heart === "red");
-  const blue = wishes.filter(w => w.heart === "blue");
+function setRandomButtonsDisabled(disabled) {
+  $("randomSpecialBtn").disabled = disabled;
+  $("randomNormalBtn").disabled = disabled;
+}
 
-  if (!red.length || !blue.length) {
+function randomByCategory(category) {
+  if (isRolling) return;
+
+  const isSpecial = category === "red";
+  const pool = wishes.filter(w => w.heart === category);
+  const label = isSpecial ? "✨ SPECIAL DAY" : "☁️ NORMAL DAY";
+  const color = isSpecial ? "red" : "blue";
+
+  $("resultTitle").textContent = isSpecial
+    ? "Special Day's Random Pick ✨"
+    : "Normal Day's Random Pick ☁️";
+
+  if (!pool.length) {
     $("resultGrid").innerHTML = `
-      <div class="empty" style="grid-column:1/-1">
-        You need at least one item in each heart to pick a random pair! ♡<br><br>
-        ❤️ Red Heart: ${red.length} ${red.length === 1 ? "item" : "items"}<br>
-        💙 Blue Heart: ${blue.length} ${blue.length === 1 ? "item" : "items"}
+      <div class="empty">
+        You need at least one item in ${label} to pick a random wish! ♡
       </div>
     `;
     $("result").classList.remove("show");
@@ -877,41 +955,35 @@ function randomWishlist() {
   }
 
   isRolling = true;
-  $("randomBtn").disabled = true;
+  setRandomButtonsDisabled(true);
   $("result").classList.remove("show");
   void $("result").offsetWidth;
   $("result").classList.add("show");
   $("result").scrollIntoView({ behavior: "smooth", block: "center" });
 
-  const finalRed = red[Math.floor(Math.random() * red.length)];
-  const finalBlue = blue[Math.floor(Math.random() * blue.length)];
+  const finalPick = pool[Math.floor(Math.random() * pool.length)];
   const start = performance.now();
-  const duration = 1050;
+  const duration = 950;
 
   const timer = setInterval(() => {
     const elapsed = performance.now() - start;
     if (elapsed >= duration) {
       clearInterval(timer);
-      $("resultGrid").innerHTML =
-        renderPickCard(finalRed, "red", "❤️ RED HEART", false) +
-        renderPickCard(finalBlue, "blue", "💙 BLUE HEART", false);
-
+      $("resultGrid").innerHTML = renderPickCard(finalPick, color, label, false);
       const rect = $("result").getBoundingClientRect();
-      launchHeartsBurst(rect.left + rect.width / 2, rect.top + 50);
+      launchHeartsBurst(rect.left + rect.width / 2, rect.top + 50, isSpecial ? "special" : "normal");
       isRolling = false;
-      $("randomBtn").disabled = false;
+      setRandomButtonsDisabled(false);
       return;
     }
 
-    const tempRed = red[Math.floor(Math.random() * red.length)];
-    const tempBlue = blue[Math.floor(Math.random() * blue.length)];
-    $("resultGrid").innerHTML =
-      renderPickCard(tempRed, "red", "❤️ RED HEART", true) +
-      renderPickCard(tempBlue, "blue", "💙 BLUE HEART", true);
+    const tempPick = pool[Math.floor(Math.random() * pool.length)];
+    $("resultGrid").innerHTML = renderPickCard(tempPick, color, label, true);
   }, 85);
 }
 
-$("randomBtn").addEventListener("click", randomWishlist);
+$("randomSpecialBtn").addEventListener("click", () => randomByCategory("red"));
+$("randomNormalBtn").addEventListener("click", () => randomByCategory("blue"));
 </script>
 </body>
 </html>
