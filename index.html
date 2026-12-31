@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Her Wishlist ♡</title>
+<style>
+:root{--bg:#fbf7f5;--paper:#fffdfc;--ink:#382f32;--muted:#8d7d80;--rose:#c77f89;--rose2:#f2dfe1;--line:#eee3e1;--green:#6c8878}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:auto;padding:38px 22px 60px}.hero{text-align:center;padding:32px 12px 28px}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(38px,7vw,60px);font-weight:400;margin:13px 0 10px;letter-spacing:-1.5px}
+.sub{color:var(--muted);font-size:15px;line-height:1.7;max-width:510px;margin:auto}
+.heart{color:var(--rose)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 12px 35px #5a34300a}
+.form-title{font-family:Georgia,serif;font-size:25px;font-weight:400;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.wide{grid-column:1/-1}
+label{font-size:12px;color:var(--muted);font-weight:650;letter-spacing:.3px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;padding:12px 13px;font:inherit;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px #c77f8918}textarea{min-height:78px;resize:vertical}
+.actions{display:flex;gap:10px;align-items:center;margin-top:17px;flex-wrap:wrap}
+button{border:0;border-radius:999px;padding:12px 19px;font:inherit;font-weight:650;cursor:pointer;transition:.2s}
+.primary{background:var(--rose);color:white}.primary:hover{background:#b66d78;transform:translateY(-1px)}
+.ghost{background:var(--rose2);color:#89545d}.ghost:hover{background:#ead0d3}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:35px 2px 15px}
+.section-head h2{font:400 29px Georgia,serif;margin:0}.count{font-size:12px;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.filter{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 13px;font-size:12px}.filter.active{background:var(--rose2);border-color:var(--rose2);color:#89545d}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.item{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:17px;display:flex;gap:13px;min-width:0}
+.item-main{flex:1;min-width:0}.item-top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.item h3{font-size:16px;margin:0 0 6px;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);line-height:1.6}
+.price{font-weight:700;color:var(--ink);white-space:nowrap;font-size:13px}.tag{display:inline-block;background:#f6eeee;color:#96646c;border-radius:99px;padding:4px 9px;font-size:10px;margin:9px 5px 0 0}
+.note{font-size:12px;color:#78696c;margin:9px 0 0;line-height:1.5;overflow-wrap:anywhere}.item a{color:#a45f6b;text-decoration:none;font-size:12px;font-weight:650}.item a:hover{text-decoration:underline}
+.item-buttons{display:flex;gap:6px;margin-top:12px}.small{padding:7px 10px;font-size:11px;background:#f7f0ef;color:#806c70}.small.delete{color:#a45f6b}
+.empty{grid-column:1/-1;text-align:center;padding:38px 20px;color:var(--muted);border:1px dashed #e6d7d5;border-radius:17px;line-height:1.7}
+.footer{text-align:center;color:#ad9b9d;font:italic 14px Georgia,serif;margin-top:34px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#382f32;color:#fff;padding:11px 17px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}
+@media(max-width:650px){.wrap{padding:20px 14px 42px}.panel{padding:18px}.grid,.items{grid-template-columns:1fr}.section-head{margin-top:28px}.hero{padding-top:25px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">A little space for lovely things</div>
+  <h1>Her Wishlist <span class="heart">♡</span></h1>
+  <p class="sub">Những điều em thích, những món em mong muốn — cứ thoải mái ghi lại ở đây nhé.</p>
+</header>
+
+<section class="panel">
+  <h2 class="form-title" id="formTitle">Thêm điều em thích <span class="heart">✧</span></h2>
+  <form id="wishForm">
+    <div class="grid">
+      <div class="field wide"><label for="name">TÊN MÓN ĐỒ / ĐIỀU EM MUỐN *</label><input id="name" required maxlength="100" placeholder="Ví dụ: Một chiếc túi nhỏ xinh..."></div>
+      <div class="field"><label for="category">DANH MỤC</label><select id="category"><option>Thời trang</option><option>Mỹ phẩm & chăm sóc</option><option>Công nghệ</option><option>Sách & học tập</option><option>Ăn uống & trải nghiệm</option><option>Du lịch</option><option>Khác</option></select></div>
+      <div class="field"><label for="priority">MỨC ĐỘ MONG MUỐN</label><select id="priority"><option>Rất thích ♡</option><option>Đang muốn</option><option>Thích cũng được</option></select></div>
+      <div class="field"><label for="price">GIÁ THAM KHẢO (VNĐ)</label><input id="price" inputmode="numeric" placeholder="Ví dụ: 500000"></div>
+      <div class="field"><label for="link">ĐƯỜNG LINK SẢN PHẨM</label><input id="link" type="url" placeholder="https://..."></div>
+      <div class="field wide"><label for="note">GHI CHÚ / MÀU SẮC / SIZE...</label><textarea id="note" maxlength="500" placeholder="Ghi thêm điều em muốn lưu ý nha..."></textarea></div>
+    </div>
+    <div class="actions"><button class="primary" type="submit" id="submitBtn">♡ Lưu vào wishlist</button><button class="ghost" type="button" id="cancelBtn" hidden>Hủy chỉnh sửa</button></div>
+  </form>
+</section>
+
+<div class="section-head"><h2>Danh sách mong muốn</h2><span class="count" id="count">0 điều ước</span></div>
+<div class="filters" id="filters">
+  <button class="filter active" data-filter="Tất cả">Tất cả</button>
+  <button class="filter" data-filter="Rất thích ♡">Rất thích ♡</button>
+  <button class="filter" data-filter="Đang muốn">Đang muốn</button>
+  <button class="filter" data-filter="Thích cũng được">Thích cũng được</button>
+</div>
+<div class="items" id="items"></div>
+<div class="actions" style="justify-content:center;margin-top:20px">
+  <button class="ghost" id="exportBtn" type="button">↓ Xuất danh sách</button>
+  <button class="ghost" id="clearBtn" type="button">Xóa toàn bộ</button>
+</div>
+<footer class="footer">Made with a little love, just for your wishes. <span class="heart">♡</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='her-wishlist-v1';
+let wishes=JSON.parse(localStorage.getItem(KEY)||'[]'),editing=null,filter='Tất cả';
+const $=id=>document.getElementById(id);
+const money=n=>n?Number(n).toLocaleString('vi-VN')+'₫':'Chưa có giá';
+function save(){localStorage.setItem(KEY,JSON.stringify(wishes));render()}
+function notify(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const shown=wishes.filter(w=>filter==='Tất cả'||w.priority===filter);
+ $('count').textContent=`${wishes.length} ${wishes.length===1?'điều ước':'điều ước'}`;
+ $('items').innerHTML=shown.length?shown.map(w=>`<article class="item"><div class="item-main"><div class="item-top"><div><h3>${safe(w.name)}</h3><div class="meta">${safe(w.category)}</div></div><div class="price">${money(w.price)}</div></div><span class="tag">${safe(w.priority)}</span>${w.note?`<p class="note">${safe(w.note)}</p>`:''}${w.link?`<p class="note"><a href="${safe(w.link)}" target="_blank" rel="noopener noreferrer">Xem sản phẩm ↗</a></p>`:''}<div class="item-buttons"><button class="small" onclick="editWish('${w.id}')">Sửa</button><button class="small delete" onclick="deleteWish('${w.id}')">Xóa</button></div></div></article>`).join(''):`<div class="empty">♡<br>Chưa có điều ước nào ở đây.<br>Thêm món đầu tiên em đang thích nhé!</div>`;
+ document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
+}
+$('wishForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const raw=$('price').value.replace(/[^\d]/g,'');
+ const item={id:editing||String(Date.now()),name:$('name').value.trim(),category:$('category').value,priority:$('priority').value,price:raw?Number(raw):0,link:$('link').value.trim(),note:$('note').value.trim()};
+ if(editing){wishes=wishes.map(w=>w.id===editing?item:w);notify('Đã cập nhật điều ước ♡')}else{wishes.unshift(item);notify('Đã lưu vào wishlist ♡')}
+ save();resetForm();
+});
+function resetForm(){editing=null;$('wishForm').reset();$('formTitle').innerHTML='Thêm điều em thích <span class="heart">✧</span>';$('submitBtn').textContent='♡ Lưu vào wishlist';$('cancelBtn').hidden=true}
+window.editWish=id=>{const w=wishes.find(x=>x.id===id);if(!w)return;editing=id;$('name').value=w.name;$('category').value=w.category;$('priority').value=w.priority;$('price').value=w.price||'';$('link').value=w.link;$('note').value=w.note;$('formTitle').textContent='Chỉnh sửa điều em thích';$('submitBtn').textContent='Lưu thay đổi';$('cancelBtn').hidden=false;window.scrollTo({top:0,behavior:'smooth'})};
+window.deleteWish=id=>{if(confirm('Xóa điều ước này nhé?')){wishes=wishes.filter(w=>w.id!==id);save();notify('Đã xóa')}}; 
+$('cancelBtn').onclick=resetForm;
+$('filters').onclick=e=>{const b=e.target.closest('button[data-filter]');if(b){filter=b.dataset.filter;render()}};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(wishes,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='her-wishlist.json';a.click();URL.revokeObjectURL(a.href);notify('Đã xuất danh sách')};
+$('clearBtn').onclick=()=>{if(wishes.length&&confirm('Bạn chắc chắn muốn xóa toàn bộ wishlist?')){wishes=[];save();notify('Đã xóa toàn bộ')}};
+render();
+</script>
+</body>
+</html>
