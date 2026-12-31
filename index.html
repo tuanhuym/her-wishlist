@@ -189,8 +189,8 @@ h1{
   box-shadow:0 8px 20px #d76d7835;
 }
 .random-btn.normal{
-  background:linear-gradient(100deg,var(--blue),#9abce0);
-  box-shadow:0 8px 20px #6e9bc535;
+  background:linear-gradient(100deg,var(--blue),#5ad0cc);
+  box-shadow:0 8px 20px #0abab535;
 }
 .random-btn::after{
   content:"";
@@ -246,7 +246,7 @@ h1{
 .pick.blue{background:var(--blue-bg)}
 .pick h3{margin:10px 0}
 .pick.red small{color:var(--red)}
-.pick.blue small{color:var(--blue)}
+.pick.blue small{color:#088884}
 .pick a,.wish a{
   color:#9e6570;
   font-size:12px;
@@ -327,7 +327,7 @@ textarea{
 .heart-option.blue input:checked+label{
   background:var(--blue-bg);
   border-color:var(--blue);
-  color:#477ba9;
+  color:#088884;
   transform:translateY(-1px);
 }
 .actions{
@@ -578,7 +578,7 @@ footer{
   <section class="reveal-box">
     <h3>🎁 Revealed Surprises</h3>
     <p class="subtitle" style="margin-top:0">
-      Populated by your server/Cloud Function when a partner pick is officially revealed.
+      Populated by your Cloud Function when a partner pick is officially revealed.
     </p>
     <div id="revealedList">
       <div class="empty">No revealed surprises yet ♡</div>
@@ -603,6 +603,8 @@ import {
   deleteDoc, doc, onSnapshot, serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { getFunctions, httpsCallable }
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-functions.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBBVEsTwI4jpUpDwczKL2Gcod1S-D0AJ9I",
@@ -616,6 +618,9 @@ const firebaseConfig = {
 const firebaseApp = initializeApp(firebaseConfig);
 const auth = getAuth(firebaseApp);
 const db = getFirestore(firebaseApp);
+const functions = getFunctions(firebaseApp);
+const callRandomPartnerWish = httpsCallable(functions, "randomPartnerWish");
+
 const wishlistCollection = collection(db, "wishlist");
 const revealedCollection = collection(db, "revealedPicks");
 
@@ -661,7 +666,7 @@ function launchHeartsBurst(originX, originY, mode = "special") {
   const glyphs = ["♡", "♥", "✦", "✧"];
   const colors = mode === "special"
     ? ["#d76d78", "#e8a5ad", "#f3b7bd", "#c95b67"]
-    : ["#6e9bc5", "#9abce0", "#b8d2ec", "#5683ad"];
+    : ["#0ABAB5", "#5ad0cc", "#9be7e5", "#088884"];
 
   for (let i = 0; i < 28; i++) {
     const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
@@ -800,8 +805,8 @@ function listenRevealed() {
     $("revealedList").innerHTML = items.length
       ? items.map(r => `
           <div class="reveal-item">
-            <strong>${escapeHTML(r.special?.name || r.red?.name || "Special Day")}</strong> &amp;
-            <strong>${escapeHTML(r.normal?.name || r.blue?.name || "Normal Day")}</strong>
+            <strong>${escapeHTML(r.name || "Surprise")}</strong>
+            ${r.heart ? `<span>(${r.heart === "red" ? "✨ Special Day" : "☁️ Normal Day"})</span>` : ""}
             ${r.note ? `<p class="note">${escapeHTML(r.note)}</p>` : ""}
           </div>
         `).join("")
@@ -929,30 +934,16 @@ function setRandomButtonsDisabled(disabled) {
   $("randomNormalBtn").disabled = disabled;
 }
 
-function randomByCategory(category) {
+async function randomByCategory(category) {
   if (isRolling) return;
 
   const isSpecial = category === "red";
-  const pool = wishes.filter(w => w.heart === category);
-  const label = isSpecial ? "✨ SPECIAL DAY" : "☁️ NORMAL DAY";
+  const label = isSpecial ? "✨ SPECIAL DAY (PARTNER)" : "☁️ NORMAL DAY (PARTNER)";
   const color = isSpecial ? "red" : "blue";
 
   $("resultTitle").textContent = isSpecial
-    ? "Special Day's Random Pick ✨"
-    : "Normal Day's Random Pick ☁️";
-
-  if (!pool.length) {
-    $("resultGrid").innerHTML = `
-      <div class="empty">
-        You need at least one item in ${label} to pick a random wish! ♡
-      </div>
-    `;
-    $("result").classList.remove("show");
-    void $("result").offsetWidth;
-    $("result").classList.add("show");
-    $("result").scrollIntoView({ behavior: "smooth", block: "center" });
-    return;
-  }
+    ? "Partner's Special Day Pick ✨"
+    : "Partner's Normal Day Pick ☁️";
 
   isRolling = true;
   setRandomButtonsDisabled(true);
@@ -961,25 +952,45 @@ function randomByCategory(category) {
   $("result").classList.add("show");
   $("result").scrollIntoView({ behavior: "smooth", block: "center" });
 
-  const finalPick = pool[Math.floor(Math.random() * pool.length)];
-  const start = performance.now();
-  const duration = 950;
-
+  const fakes = ["♡", "✦", "✧", "Loading..."];
+  let i = 0;
   const timer = setInterval(() => {
-    const elapsed = performance.now() - start;
-    if (elapsed >= duration) {
-      clearInterval(timer);
-      $("resultGrid").innerHTML = renderPickCard(finalPick, color, label, false);
+    $("resultGrid").innerHTML = renderPickCard(
+      { name: fakes[i % fakes.length] },
+      color,
+      label,
+      true
+    );
+    i++;
+  }, 110);
+
+  try {
+    const [res] = await Promise.all([
+      callRandomPartnerWish({ category }),
+      new Promise(r => setTimeout(r, 950))
+    ]);
+
+    clearInterval(timer);
+
+    if (res.data?.empty || !res.data?.pick) {
+      $("resultGrid").innerHTML = `
+        <div class="empty">Your partner has no items in ${label} yet! ♡</div>
+      `;
+    } else {
+      $("resultGrid").innerHTML = renderPickCard(res.data.pick, color, label, false);
       const rect = $("result").getBoundingClientRect();
       launchHeartsBurst(rect.left + rect.width / 2, rect.top + 50, isSpecial ? "special" : "normal");
-      isRolling = false;
-      setRandomButtonsDisabled(false);
-      return;
     }
-
-    const tempPick = pool[Math.floor(Math.random() * pool.length)];
-    $("resultGrid").innerHTML = renderPickCard(tempPick, color, label, true);
-  }, 85);
+  } catch (err) {
+    clearInterval(timer);
+    console.error(err);
+    $("resultGrid").innerHTML = `
+      <div class="empty">Could not pick from partner right now: ${escapeHTML(err.message)}</div>
+    `;
+  } finally {
+    isRolling = false;
+    setRandomButtonsDisabled(false);
+  }
 }
 
 $("randomSpecialBtn").addEventListener("click", () => randomByCategory("red"));
